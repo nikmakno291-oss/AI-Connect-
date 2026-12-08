@@ -163,6 +163,7 @@ $("chatForm").addEventListener("submit", async (event) => {
     addMessage("assistant", "Не удалось отправить запрос: " + error.message);
   } finally {
     busy = false;
+    $("sendButton").removeAttribute("disabled");
     $("messages").scrollTop = $("messages").scrollHeight;
   }
 });
