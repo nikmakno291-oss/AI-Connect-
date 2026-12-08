@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090d16">
+  <title>AI Connect</title>
+  <link rel="stylesheet" href="/web/style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="/">
+        <span class="brand-mark">A</span>
+        <span><strong>AI Connect</strong><small>LOCAL INTELLIGENCE</small></span>
+      </a>
+      <button class="new-chat" id="newChat"><span>＋</span> Новый диалог</button>
+      <div class="side-label">РАБОЧЕЕ ПРОСТРАНСТВО</div>
+      <button class="nav-item active" data-view="chat"><span class="nav-icon">◫</span> Чат</button>
+      <button class="nav-item" data-view="dashboard"><span class="nav-icon">▦</span> Обзор системы</button>
+      <button class="nav-item" data-view="devices"><span class="nav-icon">⌘</span> Устройства</button>
+      <div class="sidebar-bottom">
+        <div class="connection"><i id="connectionDot"></i><span id="connectionText">Проверка сервера…</span></div>
+        <div class="user-chip"><span class="avatar" id="userAvatar">?</span><span id="userLabel">Гость</span><button id="logout" title="Выйти">↗</button></div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div><span class="eyebrow">ЛОКАЛЬНАЯ AI-ПЛАТФОРМА</span><h1 id="pageTitle">Рабочее пространство</h1></div>
+        <div class="top-actions"><span class="mode-pill"><i></i> Локальный режим</span><button class="icon-button" id="refreshStatus" title="Обновить">↻</button></div>
+      </header>
+
+      <section id="loginView" class="login-view hidden">
+        <div class="login-card">
+          <div class="login-symbol">A</div>
+          <span class="eyebrow">ВАША ЛОКАЛЬНАЯ СРЕДА</span>
+          <h2>Добро пожаловать</h2>
+          <p>Введите имя пользователя, чтобы открыть своё рабочее пространство.</p>
+          <form id="loginForm"><label for="username">Имя пользователя</label><input id="username" minlength="2" maxlength="24" pattern="[a-zA-Z0-9_-]+" placeholder="Например, kirill" required><button class="primary-button" type="submit">Продолжить <span>→</span></button><small>Только латинские буквы, цифры, дефис и подчёркивание.</small></form>
+          <div class="form-error" id="loginError"></div>
+        </div>
+      </section>
+
+      <section id="chatView" class="chat-layout">
+        <div class="welcome" id="welcome">
+          <div class="welcome-orb"><span></span><b></b></div>
+          <span class="eyebrow">AI CONNECT / CHAT</span>
+          <h2>Идеи начинаются здесь.</h2>
+          <p>Общайтесь с локальной моделью. Ваши диалоги остаются на этом компьютере.</p>
+          <div class="suggestions">
+            <button class="suggestion" data-prompt="Объясни, как работает локальная языковая модель."><span>01</span><b>Как работает локальный ИИ?</b><small>Разобраться в технологиях</small></button>
+            <button class="suggestion" data-prompt="Помоги придумать архитектуру приложения для нескольких компьютеров в локальной сети."><span>02</span><b>Спроектировать систему</b><small>Продумать архитектуру проекта</small></button>
+            <button class="suggestion" data-prompt="Составь план изучения Python для создания AI-приложений."><span>03</span><b>Изучать и создавать</b><small>Составить план разработки</small></button>
+          </div>
+        </div>
+        <div class="messages hidden" id="messages"></div>
+        <form class="composer" id="chatForm">
+          <textarea id="messageInput" rows="1" placeholder="Напишите сообщение…" maxlength="6000"></textarea>
+          <div class="composer-footer"><span>AI Connect может допускать ошибки. Проверяйте важную информацию.</span><button class="send-button" type="submit" aria-label="Отправить">↑</button></div>
+        </form>
+      </section>
+
+      <section id="dashboardView" class="content-view hidden">
+        <div class="section-heading"><div><span class="eyebrow">МОНИТОРИНГ</span><h2>Состояние системы</h2></div><span class="live-label"><i></i> ОБНОВЛЯЕТСЯ АВТОМАТИЧЕСКИ</span></div>
+        <div class="metric-grid">
+          <article class="metric-card"><span>Загрузка процессора</span><strong id="cpuValue">—</strong><div class="meter"><i id="cpuBar"></i></div><small>CPU · текущая загрузка</small></article>
+          <article class="metric-card"><span>Оперативная память</span><strong id="ramValue">—</strong><div class="meter"><i id="ramBar"></i></div><small id="ramDetail">RAM · использование</small></article>
+          <article class="metric-card"><span>Диск</span><strong id="diskValue">—</strong><div class="meter"><i id="diskBar"></i></div><small>Основной раздел</small></article>
+          <article class="metric-card"><span>Языковая модель</span><strong class="metric-status" id="modelValue">Проверка</strong><div class="status-line"><i id="modelDot"></i><span id="modelDetail">Ollama</span></div><small id="modelName">Ожидание подключения</small></article>
+        </div>
+        <div class="lower-grid"><article class="panel"><div class="panel-title"><h3>Активность платформы</h3><span>ВСЁ ВРЕМЯ</span></div><div class="stat-row"><span>Пользователи</span><b id="usersValue">0</b></div><div class="stat-row"><span>Сообщения</span><b id="messagesValue">0</b></div><div class="stat-row"><span>Режим работы</span><b id="modeValue">Общий сервер</b></div></article><article class="panel"><div class="panel-title"><h3>Информация о сервере</h3><span>LOCAL HOST</span></div><div class="stat-row"><span>Состояние</span><b class="success-text">Работает</b></div><div class="stat-row"><span>Время обновления</span><b id="updatedValue">—</b></div><div class="stat-row"><span>Адрес интерфейса</span><b>localhost:8000</b></div></article></div>
+      </section>
+
+      <section id="devicesView" class="content-view hidden">
+        <div class="section-heading"><div><span class="eyebrow">LOCAL NETWORK</span><h2>Подключённые устройства</h2></div><span class="live-label"><i></i> СЕТЬ</span></div>
+        <div class="panel device-panel"><div class="panel-title"><h3>Устройства платформы</h3><span id="deviceCount">1 УСТРОЙСТВО</span></div><div id="deviceList"></div><p class="notice">Сейчас отображается этот компьютер. Подключение дополнительных устройств по локальной сети будет добавлено в следующем этапе разработки.</p></div>
+      </section>
+    </main>
+  </div>
+  <script src="/web/app.js"></script>
+</body>
+</html>
